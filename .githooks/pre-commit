@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+current_branch="$(git symbolic-ref --quiet --short HEAD || true)"
+worktree_name="$(basename "$repo_root")"
+
+# 1. Enforce branch & worktree boundaries for Chip / worktree workflows
+if [[ -z "$current_branch" ]]; then
+  echo "ERROR: Detached HEAD is not allowed for commits." >&2
+  exit 1
+fi
+
+if [[ "$current_branch" == "main" || "$current_branch" == "fabian" ]]; then
+  echo "ERROR: Direct commits to '$current_branch' are blocked by pre-commit hook." >&2
+  echo "Switch to your feature/agent branch (e.g., 'chip' or 'chip/<feature>') first." >&2
+  exit 1
+fi
+
+if [[ "$worktree_name" == "chip" && "$current_branch" != "chip" && "$current_branch" != chip/* ]]; then
+  echo "ERROR: In the 'chip' worktree, branch '$current_branch' is not allowed." >&2
+  echo "Expected branch 'chip' or 'chip/<feature>'." >&2
+  exit 1
+fi
+
+# 2. Block commits touching sensitive / forbidden files
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR || true)"
+if [[ -n "$staged_files" ]]; then
+  forbidden_matches="$(
+    printf '%s\n' "$staged_files" | grep -E \
+      '(^|/)\.env($|\.)|\.(keystore|jks|p12|mobileprovision)$|(^|/)GoogleService-Info\.plist$|(^|/)google-services\.json$|(^|/)ios/Runner/.*\.entitlements$' \
+      || true
+  )"
+  if [[ -n "$forbidden_matches" ]]; then
+    echo "ERROR: Commit blocked because it stages forbidden/sensitive file(s):" >&2
+    printf '%s\n' "$forbidden_matches" >&2
+    exit 1
+  fi
+fi
+
+# 3. Verify Dart/Flutter toolchain is available
+for cmd in dart flutter; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "ERROR: Required command '$cmd' not found in PATH." >&2
+    exit 1
+  fi
+done
+
+# 4. Enforce formatting, static analysis, and unit/widget tests
+echo "Running dart format check..."
+dart format --output=none --set-exit-if-changed .
+
+echo "Running flutter analyze --fatal-infos..."
+flutter analyze --fatal-infos
+
+echo "Running flutter test..."
+flutter test

@@ -1,0 +1,57 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Treat critical hygiene issues as hard errors
+    missing_return: error
+    missing_required_param: error
+    dead_code: error
+    unused_import: error
+    unused_local_variable: error
+    # Ignore generated code warnings if codegen is added later
+    invalid_annotation_target: ignore
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "build/**"
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    # Const & immutability discipline (prevents unnecessary widget rebuilds)
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+
+    # Explicit types & clear public contracts (keeps 27B agent code deterministic)
+    always_declare_return_types: true
+    type_annotate_public_apis: true
+    avoid_dynamic_calls: true
+    avoid_type_to_string: true
+
+    # Async & resource safety
+    unawaited_futures: true
+    discarded_futures: true
+    cancel_subscriptions: true
+    close_sinks: true
+
+    # Clean imports & codebase hygiene
+    always_use_package_imports: true
+    avoid_print: true
+    avoid_web_libraries_in_flutter: true
+    directives_ordering: true
+    prefer_single_quotes: true
+    sort_child_properties_last: true
+    use_super_parameters: true
