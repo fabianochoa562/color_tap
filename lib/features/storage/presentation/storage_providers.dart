@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter_chip_template/features/storage/domain/app_storage_port.dart';
+import 'package:color_tap/features/storage/domain/app_storage_port.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,7 +70,7 @@ class _StarterHomeScreenState extends ConsumerState<StarterHomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Chip Starter'),
+        title: const Text('Color Tap'),
         actions: <Widget>[
           IconButton(
             tooltip: 'Export JSON',

@@ -1,4 +1,4 @@
-import 'package:flutter_chip_template/features/storage/domain/app_storage_port.dart';
+import 'package:color_tap/features/storage/domain/app_storage_port.dart';
 
 AppStoragePort createPlatformStorageAdapter() {
   throw UnsupportedError(

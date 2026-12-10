@@ -1,6 +1,6 @@
 {
-  "name": "Chip Starter",
-  "short_name": "Chip Starter",
+  "name": "Color Tap",
+  "short_name": "Color Tap",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0F1115",

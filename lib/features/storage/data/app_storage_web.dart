@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:js_interop';
 
-import 'package:flutter_chip_template/features/storage/domain/app_storage_port.dart';
+import 'package:color_tap/features/storage/domain/app_storage_port.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:web/web.dart' as web;
 

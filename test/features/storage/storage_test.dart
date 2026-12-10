@@ -1,6 +1,6 @@
-import 'package:flutter_chip_template/features/storage/domain/app_storage_port.dart';
-import 'package:flutter_chip_template/features/storage/presentation/storage_providers.dart';
-import 'package:flutter_chip_template/main.dart';
+import 'package:color_tap/features/storage/domain/app_storage_port.dart';
+import 'package:color_tap/features/storage/presentation/storage_providers.dart';
+import 'package:color_tap/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

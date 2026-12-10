@@ -1,4 +1,4 @@
-package com.example.flutter_chip_template
+package com.example.color_tap
 
 import io.flutter.embedding.android.FlutterActivity
 
